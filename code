@@ -1,0 +1,32 @@
+const int trigger = 8;
+const int echo = 7;
+
+int led = 10;
+int distance;
+int duration;
+void setup() {
+pinMode(trigger,OUTPUT);
+pinMode(echo,INPUT);
+pinMode(led,OUTPUT);
+Serial.begin(9600);
+}
+
+void loop(){
+  digitalWrite(trigger,LOW);
+delayMicroseconds(2);
+
+digitalWrite(trigger,HIGH);
+delayMicroseconds(10);
+digitalWrite(trigger,LOW);
+
+duration = pulseIn(echo, HIGH);
+
+distance = 0.034 * duration/2 ; 
+  
+  if (distance < 5){
+    Serial.println( "go");
+  }
+  else {
+    Serial.println("STOP!!!!!");
+  }
+}
